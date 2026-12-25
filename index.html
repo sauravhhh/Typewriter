@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Typewriter — Vintage Writing</title>
+<meta name="description" content="A vintage typewriter writing tool with paper, typewriter sounds, word count, focus mode and export.">
+<meta name="theme-color" content="#171310">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lamp" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">⌨</span><span>Typewriter</span></div>
+  <div class="tools">
+    <button id="soundBtn" class="tool" aria-pressed="true" title="Typewriter sound">Sound on</button>
+    <button id="themeBtn" class="tool" title="Paper colour">Sepia</button>
+    <button id="focusBtn" class="tool" title="Focus mode">Focus</button>
+    <div class="menu-wrap">
+      <button id="exportBtn" class="tool primary" aria-haspopup="true" aria-expanded="false">Export</button>
+      <div id="exportMenu" class="menu" hidden>
+        <button data-action="txt">Download .txt</button>
+        <button data-action="copy">Copy text</button>
+        <button data-action="print">Print / PDF</button>
+        <button data-action="open">Open .txt file</button>
+        <button data-action="clear" class="danger">Clear page</button>
+      </div>
+    </div>
+  </div>
+</header>
+<input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+
+<main class="stage">
+  <div class="carriage" aria-hidden="true">
+    <span class="knob left"></span>
+    <span class="rail"></span>
+    <span class="guide"></span>
+    <span class="knob right"></span>
+  </div>
+
+  <section class="paper-wrap" id="paperWrap">
+    <div class="paper" id="paper">
+      <input id="titleInput" class="title-input" type="text" placeholder="Untitled" autocomplete="off" aria-label="Document title">
+      <div class="title-rule" aria-hidden="true"></div>
+      <textarea id="editor" class="editor" placeholder="Start typing…" aria-label="Writing area" spellcheck="true"></textarea>
+    </div>
+  </section>
+
+  <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+</main>
+
+<footer class="hud">
+  <div class="stats">
+    <span><strong id="wordCount">0</strong> words</span>
+    <span><strong id="charCount">0</strong> chars</span>
+    <span><strong id="lineCount">1</strong> lines</span>
+    <span><strong id="readTime">0 min</strong> read</span>
+    <span><strong id="wpm">0</strong> wpm</span>
+  </div>
+  <div class="goal">
+    <label for="goalSelect">Goal</label>
+    <select id="goalSelect">
+      <option value="250">250</option>
+      <option value="500" selected>500</option>
+      <option value="1000">1,000</option>
+      <option value="5000">5,000</option>
+      <option value="100000">100,000</option>
+    </select>
+    <div class="goal-bar"><div id="goalFill"></div></div>
+    <span id="goalPct">0%</span>
+  </div>
+  <div class="saved" id="savedNote">Saved on this device</div>
+</footer>
+
+<button id="exitFocus" class="exit-focus" hidden>Exit focus</button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
